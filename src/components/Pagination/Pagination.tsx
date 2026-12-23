@@ -1,5 +1,11 @@
-import ReactPaginate from 'react-paginate';
+import paginateModule from 'react-paginate';
 import css from './Pagination.module.css';
+
+// Vite may wrap the CommonJS export in a default object in production.
+const ReactPaginate =
+  'default' in paginateModule && typeof paginateModule.default === 'function'
+    ? (paginateModule.default as typeof paginateModule)
+    : paginateModule;
 
 interface PaginationProps {
   page: number;
